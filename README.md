@@ -20,6 +20,17 @@ Electron apps (Chrome, VS Code, Claude, etc.) draw their own buttons and can't b
 
 Apps read the style when they start, so reopen them after applying. Apps that keep running in the background (e.g. GNOME Calendar) need a full quit (`flatpak kill org.gnome.Calendar`) or a log out.
 
+## Download
+
+Grab `Window_Buttons-x86_64.AppImage` from the [latest release](https://github.com/hfzwhd/ubuntu-window-button/releases/latest), then:
+
+```bash
+chmod +x Window_Buttons-x86_64.AppImage
+./Window_Buttons-x86_64.AppImage
+```
+
+Opening it once adds "Window Buttons" to the app grid.
+
 ## Run it
 
 Needs `python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1` (already on Ubuntu GNOME).
@@ -52,3 +63,11 @@ bash install.sh uninstall       # reset + remove launcher
 ```
 
 The same flags work on the AppImage.
+
+## Releasing
+
+Push a version tag and GitHub Actions builds the AppImage and attaches it (plus a `.sha256`) to a Release:
+
+```bash
+git tag v1.0.1 && git push origin v1.0.1
+```
