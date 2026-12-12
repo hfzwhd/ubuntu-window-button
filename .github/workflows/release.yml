@@ -1,11 +1,19 @@
 name: Release AppImage
 
-# Push a tag like v1.0.0 -> GitHub builds the AppImage and attaches it to a Release.
+# Publish a release (website: Releases -> Draft a new release, or `gh release create v1.0.0`)
+# -> GitHub builds the AppImage and attaches it (plus a .sha256) to that release.
+# Pushing a v* tag without a release also works: the release gets created.
 # "Run workflow" (manual) just builds it and keeps it as a downloadable artifact.
 on:
+  release:
+    types: [published]
   push:
     tags: ["v*"]
   workflow_dispatch:
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: write

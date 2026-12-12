@@ -66,8 +66,7 @@ The same flags work on the AppImage.
 
 ## Releasing
 
-Push a version tag and GitHub Actions builds the AppImage and attaches it (plus a `.sha256`) to a Release:
+Publish a release and GitHub Actions builds the AppImage and attaches it (plus a `.sha256`):
 
-```bash
-git tag v1.0.1 && git push origin v1.0.1
-```
+- On GitHub: **Releases → Draft a new release**, type a new tag like `v1.0.1`, **Publish release**
+- Or from a terminal: `gh release create v1.0.1 --generate-notes`, or `git tag v1.0.1 && git push origin v1.0.1`
