@@ -2,6 +2,8 @@
 
 A small GNOME app to restyle the minimise / maximise / close buttons in window title bars.
 
+<p align="center"><img src="docs/screenshot.png" alt="Window Buttons app with traffic-light buttons" width="420"></p>
+
 - **Styles:** traffic lights (round colours), outlined circles, flat icons, or GNOME default
 - **Tweaks:** button size, gap, per-button colours, symbols on hover / always / never, grey out in inactive windows
 - **Layout:** buttons on the left or right, hide minimise and/or maximise
