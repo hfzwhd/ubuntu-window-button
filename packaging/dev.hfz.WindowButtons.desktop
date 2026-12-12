@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Window Buttons
+Comment=Restyle the minimise, maximise and close buttons
+Exec=window-buttons
+Icon=dev.hfz.WindowButtons
+Terminal=false
+Categories=Settings;DesktopSettings;GTK;

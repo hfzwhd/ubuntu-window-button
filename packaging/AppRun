@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# AppRun for Window Buttons.
+# Uses the system's Python + GTK 4 + libadwaita (already on Ubuntu GNOME).
+# Bundled GObject typelibs are only a fallback if the system ones are missing.
+HERE="$(dirname "$(readlink -f "${0}")")"
+APP="$HERE/usr/share/window-buttons/window_buttons.py"
+
+sys_gir=""
+for d in /usr/lib/x86_64-linux-gnu/girepository-1.0 /usr/lib64/girepository-1.0 /usr/lib/girepository-1.0; do
+  [ -d "$d" ] && sys_gir="${sys_gir:+$sys_gir:}$d"
+done
+export GI_TYPELIB_PATH="${sys_gir:+$sys_gir:}$HERE/usr/lib/girepository-1.0${GI_TYPELIB_PATH:+:$GI_TYPELIB_PATH}"
+
+if ! /usr/bin/python3 -c "import gi" >/dev/null 2>&1; then
+  msg="Window Buttons needs PyGObject. Install it with:  sudo apt install python3-gi"
+  echo "$msg" >&2
+  command -v zenity >/dev/null && zenity --error --text="$msg" 2>/dev/null
+  command -v notify-send >/dev/null && notify-send "Window Buttons" "$msg" 2>/dev/null
+  exit 1
+fi
+
+exec /usr/bin/python3 "$APP" "$@"
